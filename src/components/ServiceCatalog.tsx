@@ -40,27 +40,27 @@ export function ServiceCatalog({
   return (
     <section
       id="services"
-      className="relative bg-gradient-to-b from-[#0C1311] via-[#101916] to-[#0C1311] py-24 lg:py-32"
+      className="relative bg-gradient-to-b from-[#0C1311] via-[#101916] to-[#0C1311] py-16 sm:py-24 lg:py-32"
     >
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div>
-            <p className="rv-air font-display uppercase text-[12px] font-bold tracking-[0.22em] text-[#D8BC82] mb-3">
+            <p className="rv-air font-display uppercase text-[11px] sm:text-[12px] font-bold tracking-[0.22em] text-[#D8BC82] mb-2.5 sm:mb-3">
               Signature Suites
             </p>
-            <h2 className="rv-left text-luminous font-display font-extrabold uppercase text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98] tracking-[-0.02em] text-[#F7F3EA] text-balance cursor-default">
+            <h2 className="rv-left text-luminous font-display font-extrabold uppercase text-[clamp(1.85rem,7vw,3.4rem)] leading-[1.02] sm:leading-[0.98] tracking-[-0.02em] text-[#F7F3EA] text-balance cursor-default">
               Crafted for every ritual.
             </h2>
           </div>
-          <p className="rv-right text-[15px] text-[#F7F3EA]/68 max-w-md leading-relaxed">
+          <p className="rv-right text-[14.5px] sm:text-[15px] text-[#F7F3EA]/68 max-w-md leading-relaxed">
             Browse our luxury suites below, or expand the service menu dropdown to view every
             treatment and INR price.
           </p>
         </div>
 
         {/* Emerald Noir & Champagne-Gold Showcase Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 mb-10 sm:mb-16">
           {DISCIPLINE_SHOWCASES.map((item, idx) => {
             const isFailed = failedImages[item.category];
             return (
@@ -98,9 +98,9 @@ export function ServiceCatalog({
                   </span>
                 </div>
 
-                <div className="p-6 flex flex-col flex-1 justify-between gap-4">
+                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-3.5 sm:gap-4">
                   <div>
-                    <h3 className="text-luminous font-display font-extrabold uppercase text-[20px] leading-snug text-[#F7F3EA] mb-2">
+                    <h3 className="text-luminous font-display font-extrabold uppercase text-[18.5px] sm:text-[20px] leading-snug text-[#F7F3EA] mb-2">
                       {item.headline}
                     </h3>
                     <p className="text-[14px] text-[#F7F3EA]/68 leading-relaxed">{item.subtitle}</p>
@@ -116,7 +116,7 @@ export function ServiceCatalog({
           {/* Sixth Highlight Card */}
           <div
             style={{ transitionDelay: '340ms' }}
-            className="rv-card luxury-card glass-panel glass-panel-hover group rounded-[16px] p-8 flex flex-col justify-between min-h-[300px] border-[#D8BC82]/42"
+            className="rv-card luxury-card glass-panel glass-panel-hover group rounded-[16px] p-6 sm:p-8 flex flex-col justify-between min-h-0 sm:min-h-[300px] border-[#D8BC82]/42"
           >
             <div>
               <p className="font-display uppercase text-[11px] font-bold tracking-[0.22em] text-[#D8BC82] mb-3">
@@ -151,7 +151,7 @@ export function ServiceCatalog({
             aria-expanded={menuOpen}
             aria-controls="service-menu-panel"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="w-full px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left cursor-pointer group transition-colors hover:bg-white/[0.02]"
+            className="w-full px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left cursor-pointer group transition-colors hover:bg-white/[0.02]"
           >
             <div className="flex items-start sm:items-center gap-4">
               <span className="w-12 h-12 rounded-full bg-[#D8BC82]/14 border border-[#D8BC82]/45 flex items-center justify-center shrink-0 text-[#D8BC82] group-hover:bg-[#D8BC82] group-hover:text-[#0C1512] transition-colors">
@@ -179,7 +179,7 @@ export function ServiceCatalog({
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-3 shrink-0 self-end sm:self-center">
+            <div className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t border-[#D8BC82]/14 sm:border-t-0">
               <span className="rounded-full px-5 py-2.5 border border-[#D8BC82]/50 bg-[#0C1311]/75 text-[13px] font-semibold text-[#F7F3EA] group-hover:bg-[#D8BC82] group-hover:text-[#0C1512] group-hover:border-[#D8BC82] transition-colors whitespace-nowrap">
                 {menuOpen ? 'Hide Services' : 'Explore All Services'}
               </span>
@@ -196,12 +196,12 @@ export function ServiceCatalog({
           {/* Animated Collapsible Content */}
           <div id="service-menu-panel" className={`dropdown-grid ${menuOpen ? 'open' : ''}`}>
             <div>
-              <div className="px-6 sm:px-8 pb-7 pt-2 border-t border-[#D8BC82]/25 bg-[#0D1613]/72">
+              <div className="px-4 sm:px-8 pb-6 sm:pb-7 pt-2 border-t border-[#D8BC82]/25 bg-[#0D1613]/72">
                 {/* Category Filter Tabs */}
                 <div
                   role="tablist"
                   aria-label="Filter services by category"
-                  className="flex flex-wrap items-center gap-2 py-5 border-b border-[#D8BC82]/18"
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-2 py-4 sm:py-5 border-b border-[#D8BC82]/18"
                 >
                   {(['All', ...SERVICE_CATEGORIES] as const).map((category) => {
                     const isActive = activeCategory === category;
@@ -212,7 +212,7 @@ export function ServiceCatalog({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveCategory(category)}
-                        className={`rounded-full px-4 py-2 text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
+                        className={`rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-[12px] sm:text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                           isActive
                             ? 'bg-[#D8BC82] text-[#0C1512] border-[#EFE0BE] font-semibold shadow-[0_6px_18px_-6px_rgba(216,188,130,0.65)]'
                             : 'bg-[#141F1B] text-[#F7F3EA]/75 border-[#D8BC82]/24 hover:border-[#D8BC82]/65 hover:text-[#F7F3EA]'
@@ -231,7 +231,7 @@ export function ServiceCatalog({
                     return (
                       <div
                         key={service.id}
-                        className={`group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 -mx-4 rounded-[12px] transition-all duration-300 ${
+                        className={`group py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-2 sm:px-4 sm:-mx-4 rounded-[12px] transition-all duration-300 ${
                           isSelected
                             ? 'bg-[#D8BC82]/12 border border-[#D8BC82]/35 my-1'
                             : 'hover:bg-[#D8BC82]/[0.045] active:bg-[#D8BC82]/[0.07]'
@@ -256,7 +256,7 @@ export function ServiceCatalog({
                           <button
                             type="button"
                             onClick={() => onToggleService(service)}
-                            className={`inline-flex items-center gap-1.5 min-w-[122px] justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
+                            className={`inline-flex items-center gap-1.5 min-w-[116px] sm:min-w-[122px] min-h-[42px] justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                               isSelected
                                 ? 'bg-[#D8BC82] border-[#EFE0BE] text-[#0C1512]'
                                 : 'border-[#D8BC82]/48 text-[#F7F3EA] hover:bg-[#D8BC82] hover:text-[#0C1512] hover:border-[#D8BC82]'

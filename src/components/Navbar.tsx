@@ -26,17 +26,17 @@ export function Navbar({ selectedCount, onOpenBooking, onOpenBookingsDrawer }: N
           : 'bg-gradient-to-b from-[#0C1311]/82 to-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 h-[84px] flex items-center justify-between gap-6">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-10 h-[72px] sm:h-[84px] flex items-center justify-between gap-4 sm:gap-6">
         {/* Stacked Couture Brand Mark: NER (Cinzel serif) over UNISEX SELON (Outfit light) */}
         <a
           href="#top"
           className="ner-lockup flex flex-col leading-none select-none whitespace-nowrap shrink-0 group"
           aria-label="NER UNISEX SELON Home"
         >
-          <span className="font-brand font-semibold uppercase text-[26px] sm:text-[29px] tracking-[0.2em] text-[#F7F3EA] leading-[0.95] group-hover:text-[#EFE0BE] group-active:text-[#EFE0BE] transition-all duration-300 group-hover:[text-shadow:0_0_24px_rgba(216,188,130,0.42)]">
+          <span className="font-brand font-semibold uppercase text-[23px] sm:text-[29px] tracking-[0.16em] sm:tracking-[0.2em] text-[#F7F3EA] leading-[0.95] group-hover:text-[#EFE0BE] group-active:text-[#EFE0BE] transition-all duration-300 group-hover:[text-shadow:0_0_24px_rgba(216,188,130,0.42)]">
             NER
           </span>
-          <span className="font-sans font-light uppercase text-[8.5px] sm:text-[9.5px] tracking-[0.34em] text-[#D8BC82] mt-1 leading-none group-hover:text-[#EFE0BE] transition-colors">
+          <span className="font-sans font-light uppercase text-[8px] sm:text-[9.5px] tracking-[0.24em] sm:tracking-[0.34em] text-[#D8BC82] mt-1 leading-none group-hover:text-[#EFE0BE] transition-colors">
             UNISEX SELON
           </span>
         </a>
@@ -73,12 +73,12 @@ export function Navbar({ selectedCount, onOpenBooking, onOpenBookingsDrawer }: N
           </button>
         </nav>
 
-        {/* Single Refined Reserve Pill */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Single Refined Reserve Pill (compact on mobile, full on desktop) */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={onOpenBooking}
-            className="pill-gold hidden sm:inline-flex items-center justify-center rounded-full h-[42px] px-7 text-[12.5px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            className="pill-gold inline-flex items-center justify-center rounded-full h-[38px] sm:h-[42px] px-4 sm:px-7 text-[11px] sm:text-[12.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
             {selectedCount > 0 ? `Reserve (${selectedCount})` : 'Reserve'}
           </button>
@@ -87,7 +87,7 @@ export function Navbar({ selectedCount, onOpenBooking, onOpenBookingsDrawer }: N
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#D8BC82]/40 text-[#F7F3EA] hover:text-[#D8BC82] cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D8BC82]/40 text-[#F7F3EA] hover:text-[#D8BC82] active:bg-[#D8BC82]/15 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -97,26 +97,26 @@ export function Navbar({ selectedCount, onOpenBooking, onOpenBookingsDrawer }: N
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden glass-panel border-x-0 border-b border-[#D8BC82]/35 px-6 py-5 flex flex-col gap-3"
+          className="md:hidden glass-panel border-x-0 border-b border-[#D8BC82]/35 px-5 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] max-h-[calc(100svh-72px)] overflow-y-auto flex flex-col gap-1"
         >
           <a
             href="#services"
             onClick={() => setMobileOpen(false)}
-            className="text-luminous py-2 text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE]"
+            className="text-luminous py-3 text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE] border-b border-[#D8BC82]/12"
           >
             Suites
           </a>
           <a
             href="#specialists"
             onClick={() => setMobileOpen(false)}
-            className="text-luminous py-2 text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE]"
+            className="text-luminous py-3 text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE] border-b border-[#D8BC82]/12"
           >
             Artisans
           </a>
           <a
             href="#reviews"
             onClick={() => setMobileOpen(false)}
-            className="text-luminous py-2 text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE]"
+            className="text-luminous py-3 text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE] border-b border-[#D8BC82]/12"
           >
             Testimonials
           </a>
@@ -126,7 +126,7 @@ export function Navbar({ selectedCount, onOpenBooking, onOpenBookingsDrawer }: N
               setMobileOpen(false);
               onOpenBookingsDrawer();
             }}
-            className="text-luminous py-2 text-left text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE] cursor-pointer"
+            className="text-luminous py-3 text-left text-[13px] uppercase tracking-[0.18em] font-medium text-[#F7F3EA] hover:text-[#D8BC82] active:text-[#EFE0BE] cursor-pointer"
           >
             Reservations
           </button>
@@ -136,7 +136,7 @@ export function Navbar({ selectedCount, onOpenBooking, onOpenBookingsDrawer }: N
               setMobileOpen(false);
               onOpenBooking();
             }}
-            className="pill-gold mt-2 w-full rounded-full py-3.5 text-[13px] uppercase tracking-[0.16em] font-semibold cursor-pointer"
+            className="pill-gold mt-3 w-full rounded-full py-3.5 text-[13px] uppercase tracking-[0.16em] font-semibold cursor-pointer"
           >
             {selectedCount > 0 ? `Reserve Selected (${selectedCount})` : 'Reserve Your Visit'}
           </button>

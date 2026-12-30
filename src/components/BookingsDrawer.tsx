@@ -127,9 +127,9 @@ export function BookingsDrawer({
       aria-modal="true"
       aria-label="My Bookings"
     >
-      <div className="bg-[#0C1311] w-full max-w-lg h-full flex flex-col border-l border-[#D8BC82]/38 shadow-2xl">
+      <div className="bg-[#0C1311] w-full max-w-lg h-full flex flex-col border-0 sm:border-l border-[#D8BC82]/38 shadow-2xl">
         {/* Drawer Header */}
-        <div className="px-6 py-5 bg-[#101916] border-b border-[#D8BC82]/26 flex items-center justify-between gap-4">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 bg-[#101916] border-b border-[#D8BC82]/26 flex items-center justify-between gap-3 shrink-0">
           <div>
             <h2 className="font-display text-[24px] leading-none font-bold uppercase tracking-tight text-[#F7F3EA]">
               My Bookings
@@ -192,7 +192,7 @@ export function BookingsDrawer({
         )}
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4 sm:space-y-5">
           {!user ? (
             <div className="bg-[#141F1B] border border-[#D8BC82]/32 rounded-[14px] p-8 text-center space-y-4">
               <h3 className="font-display text-[22px] font-bold uppercase text-[#F7F3EA]">
@@ -256,7 +256,7 @@ export function BookingsDrawer({
                   {list.map((apt) => (
                     <article
                       key={apt.appointmentId}
-                      className="bg-[#141F1B] border border-[#D8BC82]/28 rounded-[14px] p-5 space-y-3"
+                      className="bg-[#141F1B] border border-[#D8BC82]/28 rounded-[14px] p-4 sm:p-5 space-y-3"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
@@ -301,13 +301,13 @@ export function BookingsDrawer({
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-3 pt-2 text-[12px] font-mono tabular-nums">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-[12px] font-mono tabular-nums">
                         <span className="text-[#F7F3EA]">
                           Total {formatCurrency(apt.totalAmount)} · Paid {formatCurrency(apt.amountPaid)}
                         </span>
 
                         {apt.status === 'confirmed' && (
-                          <div className="flex items-center gap-2 font-sans">
+                          <div className="flex items-center gap-2 font-sans self-start sm:self-auto">
                             {tab === 'admin' && isAdmin && (
                               <button
                                 type="button"

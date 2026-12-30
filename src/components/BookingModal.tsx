@@ -365,11 +365,11 @@ export function BookingModal({
       aria-modal="true"
       aria-label="Book salon appointment"
     >
-      <div className="bg-[#0C1311] w-full max-w-[980px] h-full sm:h-auto sm:max-h-[92vh] flex flex-col border border-[#D8BC82]/38 sm:rounded-[20px] shadow-2xl overflow-hidden">
+      <div className="bg-[#0C1311] w-full max-w-[980px] h-full sm:h-auto sm:max-h-[92vh] flex flex-col border-0 sm:border border-[#D8BC82]/38 sm:rounded-[20px] shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4 px-6 py-4 bg-[#101916] border-b border-[#D8BC82]/26 shrink-0">
-          <div>
-            <h2 className="font-display text-[24px] sm:text-[26px] leading-none font-bold uppercase tracking-tight text-[#F7F3EA]">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#101916] border-b border-[#D8BC82]/26 shrink-0">
+          <div className="min-w-0">
+            <h2 className="font-display text-[20px] sm:text-[26px] leading-none font-bold uppercase tracking-tight text-[#F7F3EA] truncate">
               {step === 5 ? 'Reservation Confirmed' : 'Reserve Appointment'}
             </h2>
             {step < 5 && (
@@ -399,10 +399,10 @@ export function BookingModal({
         {step < 5 && (
           <div className="grid grid-cols-4 bg-[#0E1613] border-b border-[#D8BC82]/22 shrink-0">
             {[
-              { n: 1, label: '01. Services' },
-              { n: 2, label: '02. Availability' },
-              { n: 3, label: '03. Details' },
-              { n: 4, label: '04. Payment' },
+              { n: 1, label: '01. Services', shortLabel: '01. Services' },
+              { n: 2, label: '02. Availability', shortLabel: '02. Time' },
+              { n: 3, label: '03. Details', shortLabel: '03. Details' },
+              { n: 4, label: '04. Payment', shortLabel: '04. Pay' },
             ].map((item) => {
               const active = step === item.n;
               const done = step > item.n;
@@ -414,7 +414,7 @@ export function BookingModal({
                   onClick={() => {
                     if (item.n < step) setStep(item.n as Step);
                   }}
-                  className={`py-3 px-2 text-[12px] font-medium border-b-2 transition-colors whitespace-nowrap truncate ${
+                  className={`py-2.5 sm:py-3 px-1 sm:px-2 text-[11px] sm:text-[12px] font-medium border-b-2 transition-colors whitespace-nowrap truncate ${
                     active
                       ? 'border-[#D8BC82] text-[#F7F3EA] bg-[#D8BC82]/12'
                       : done
@@ -422,7 +422,8 @@ export function BookingModal({
                         : 'border-transparent text-[#F7F3EA]/40 cursor-default'
                   }`}
                 >
-                  {item.label}
+                  <span className="sm:hidden">{item.shortLabel}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
                 </button>
               );
             })}
@@ -430,11 +431,11 @@ export function BookingModal({
         )}
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           {/* STEP 1: Services */}
           {step === 1 && (
             <div className="space-y-5">
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible gap-2 pb-1 sm:pb-0">
                 {(['All', ...SERVICE_CATEGORIES] as const).map((cat) => (
                   <button
                     key={cat}
@@ -543,7 +544,7 @@ export function BookingModal({
               {/* Date Strip */}
               <div>
                 <p className="text-[13px] font-medium text-[#F7F3EA] mb-3">Select Date</p>
-                <div className="flex gap-2 overflow-x-auto pb-2">
+                <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2">
                   {upcomingDates.map((d) => {
                     const active = selectedDate === d.iso;
                     const worksDay = activeStaff ? activeStaff.workingDays.includes(d.dayOfWeek) : true;
@@ -577,7 +578,7 @@ export function BookingModal({
 
               {/* Time Slots */}
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <p className="text-[13px] font-medium text-[#F7F3EA]">
                     Available Times for {activeStaff?.name} ({totalDuration} min needed)
                   </p>
@@ -658,7 +659,7 @@ export function BookingModal({
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
+                    className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[16px] sm:text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
                   />
                 </div>
                 <div>
@@ -672,7 +673,7 @@ export function BookingModal({
                     value={clientPhone}
                     onChange={(e) => setClientPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
+                    className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[16px] sm:text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
                   />
                 </div>
               </div>
@@ -688,7 +689,7 @@ export function BookingModal({
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
+                  className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[16px] sm:text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
                 />
               </div>
 
@@ -702,7 +703,7 @@ export function BookingModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share hair history, bridal event date, skin sensitivities, or tattoo placement ideas..."
-                  className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
+                  className="w-full px-3.5 py-2.5 rounded-[8px] bg-[#0E1613] border border-[#D8BC82]/30 text-[16px] sm:text-[14px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 focus:outline-none focus:border-[#D8BC82]"
                 />
               </div>
 
@@ -787,7 +788,7 @@ export function BookingModal({
                             value={cardName}
                             onChange={(e) => setCardName(e.target.value)}
                             placeholder="Cardholder full name"
-                            className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 text-[14px] focus:outline-none focus:border-[#D8BC82]"
+                            className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 text-[16px] sm:text-[14px] focus:outline-none focus:border-[#D8BC82]"
                           />
                         </div>
                         <div>
@@ -800,10 +801,10 @@ export function BookingModal({
                             value={cardNumber}
                             onChange={(e) => handleFormatCard(e.target.value)}
                             placeholder="4532 8910 2345 6789"
-                            className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 font-mono text-[14px] tabular-nums focus:outline-none focus:border-[#D8BC82]"
+                            className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 font-mono text-[16px] sm:text-[14px] tabular-nums focus:outline-none focus:border-[#D8BC82]"
                           />
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-2 gap-3 sm:gap-4">
                           <div>
                             <label className="block text-[12px] font-medium text-[#F7F3EA]/75 mb-1.5">
                               Expiry (MM/YY)
@@ -814,7 +815,7 @@ export function BookingModal({
                               value={cardExpiry}
                               onChange={(e) => handleFormatExpiry(e.target.value)}
                               placeholder="08/29"
-                              className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 font-mono text-[14px] tabular-nums focus:outline-none focus:border-[#D8BC82]"
+                              className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 font-mono text-[16px] sm:text-[14px] tabular-nums focus:outline-none focus:border-[#D8BC82]"
                             />
                           </div>
                           <div>
@@ -828,7 +829,7 @@ export function BookingModal({
                               value={cardCvv}
                               onChange={(e) => setCardCvv(e.target.value.replace(/\D/g, '').slice(0, 4))}
                               placeholder="•••"
-                              className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 font-mono text-[14px] focus:outline-none focus:border-[#D8BC82]"
+                              className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 rounded-[8px] text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 font-mono text-[16px] sm:text-[14px] focus:outline-none focus:border-[#D8BC82]"
                             />
                           </div>
                         </div>
@@ -845,7 +846,7 @@ export function BookingModal({
                           value={upiId}
                           onChange={(e) => setUpiId(e.target.value)}
                           placeholder="yourname@okaxis / @ybl / @paytm"
-                          className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 rounded-[8px] text-[14px] focus:outline-none focus:border-[#D8BC82]"
+                          className="w-full px-3.5 py-2.5 bg-[#0E1613] border border-[#D8BC82]/30 text-[#F7F3EA] placeholder:text-[#F7F3EA]/35 rounded-[8px] text-[16px] sm:text-[14px] focus:outline-none focus:border-[#D8BC82]"
                         />
                         <p className="text-[12px] text-[#F7F3EA]/55 mt-2">
                           Supports Google Pay, PhonePe, Paytm, BHIM, and all Indian UPI handles.
@@ -854,13 +855,13 @@ export function BookingModal({
                     )}
 
                     {paymentMethod === 'wallet' && (
-                      <div className="grid grid-cols-3 gap-3">
+                      <div className="grid grid-cols-3 gap-2 sm:gap-3">
                         {(['Google Pay', 'PhonePe', 'Paytm'] as const).map((wallet) => (
                           <button
                             key={wallet}
                             type="button"
                             onClick={() => setWalletType(wallet)}
-                            className={`py-4 px-3 border rounded-[10px] text-[14px] font-medium transition-colors cursor-pointer ${
+                            className={`py-3.5 sm:py-4 px-2 sm:px-3 border rounded-[10px] text-[12.5px] sm:text-[14px] font-medium transition-colors cursor-pointer ${
                               walletType === wallet
                                 ? 'bg-[#D8BC82] text-[#0C1512] border-[#EFE0BE] font-semibold'
                                 : 'bg-[#0E1613] text-[#F7F3EA] border-[#D8BC82]/24 hover:border-[#D8BC82]/65'
@@ -959,7 +960,7 @@ export function BookingModal({
 
           {/* STEP 5: Confirmation Receipt */}
           {step === 5 && confirmedBooking && (
-            <div className="max-w-xl mx-auto bg-[#141F1B] border border-[#D8BC82]/38 rounded-[16px] p-8 space-y-6">
+            <div className="max-w-xl mx-auto bg-[#141F1B] border border-[#D8BC82]/38 rounded-[16px] p-5 sm:p-8 space-y-6">
               <div className="text-center space-y-2 border-b border-[#D8BC82]/18 pb-6">
                 <CheckCircle2 className="w-10 h-10 text-[#82D9A9] mx-auto" />
                 <h3 className="font-display text-[28px] font-bold uppercase tracking-tight text-[#F7F3EA]">
@@ -1031,7 +1032,7 @@ export function BookingModal({
 
         {/* Sticky Footer Action Bar */}
         {step < 5 && (
-          <div className="px-6 py-4 bg-[#101916] border-t border-[#D8BC82]/26 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+          <div className="px-4 sm:px-6 py-3.5 sm:py-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-[#101916] border-t border-[#D8BC82]/26 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shrink-0">
             <div className="text-[13px] tabular-nums">
               <span className="font-semibold text-[#F7F3EA]">
                 {selectedServices.length}{' '}

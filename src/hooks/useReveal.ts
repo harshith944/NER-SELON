@@ -21,7 +21,7 @@ export function useReveal(): void {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
     );
 
     // Reveal immediately if already inside the viewport on initial load
@@ -49,6 +49,14 @@ export function useReveal(): void {
     mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     // Subtle 3D tilt + pointer/touch champagne spotlight for every .luxury-card
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (isCoarsePointer) {
+      return () => {
+        observer.disconnect();
+        mutationObserver.disconnect();
+      };
+    }
+
     const maxTilt = 4.6;
     let activeCard: HTMLElement | null = null;
     let rafTilt = 0;

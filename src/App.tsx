@@ -142,7 +142,7 @@ function SalonApp() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0C1311] text-[#F7F3EA]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#0C1311] text-[#F7F3EA]">
       <div ref={progressBarRef} aria-hidden="true" className="scroll-progress-bar" />
       <Navbar
         selectedCount={selectedIds.length}
@@ -150,7 +150,7 @@ function SalonApp() {
         onOpenBookingsDrawer={() => setBookingsDrawerOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full max-w-full overflow-x-clip">
         <Hero onStartBooking={handleOpenBooking} />
 
         <ServiceCatalog
@@ -181,28 +181,28 @@ function SalonApp() {
 
       {/* Slim Bottom Selection Bar (appears only when user picks services) */}
       {selectedIds.length > 0 && !bookingOpen && (
-        <div className="sticky bottom-0 z-30 bg-[#0D1512]/95 backdrop-blur-md text-[#F7F3EA] border-t border-[#D8BC82]/40 shadow-[0_-14px_38px_rgba(0,0,0,0.55)]">
-          <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-3.5 flex items-center justify-between gap-4">
-            <div className="text-[14px] tabular-nums truncate">
+        <div className="sticky bottom-0 z-30 bg-[#0D1512]/95 backdrop-blur-md text-[#F7F3EA] border-t border-[#D8BC82]/40 shadow-[0_-14px_38px_rgba(0,0,0,0.55)] pb-[env(safe-area-inset-bottom)]">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-10 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
+            <div className="text-[13px] sm:text-[14px] tabular-nums truncate min-w-0">
               <span className="font-semibold">
-                {selectedIds.length} {selectedIds.length === 1 ? 'service' : 'services'} selected
+                {selectedIds.length} {selectedIds.length === 1 ? 'service' : 'services'}
               </span>
-              <span className="text-white/45 mx-2">·</span>
+              <span className="text-white/45 mx-1.5 sm:mx-2">·</span>
               <span className="font-mono text-[#D8BC82]">{formatCurrency(selectedSubtotal)}</span>
             </div>
 
-            <div className="flex items-center gap-4 shrink-0">
+            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="text-rich text-[13px] text-white/65 hover:text-[#EFE0BE] cursor-pointer"
+                className="text-rich text-[12.5px] sm:text-[13px] text-white/65 hover:text-[#EFE0BE] cursor-pointer"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={handleOpenBooking}
-                className="pill-gold inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="pill-gold inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-4 sm:px-6 py-2.5 text-[12.5px] sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Choose Time</span>
                 <ArrowRight className="w-3.5 h-3.5" />

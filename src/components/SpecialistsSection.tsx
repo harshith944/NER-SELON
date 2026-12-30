@@ -24,24 +24,24 @@ export function SpecialistsSection({
   return (
     <section
       id="specialists"
-      className="relative bg-[#101916] border-y border-[#D8BC82]/22 py-24 lg:py-32"
+      className="relative bg-[#101916] border-y border-[#D8BC82]/22 py-16 sm:py-24 lg:py-32"
     >
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div>
-            <p className="rv-air font-display uppercase text-[12px] font-bold tracking-[0.22em] text-[#D8BC82] mb-3">
+            <p className="rv-air font-display uppercase text-[11px] sm:text-[12px] font-bold tracking-[0.22em] text-[#D8BC82] mb-2.5 sm:mb-3">
               Live Availability
             </p>
-            <h2 className="rv-left text-luminous font-display font-extrabold uppercase text-[clamp(2rem,4.2vw,3.3rem)] leading-[0.98] tracking-[-0.02em] text-[#F7F3EA] text-balance cursor-default">
+            <h2 className="rv-left text-luminous font-display font-extrabold uppercase text-[clamp(1.85rem,6.8vw,3.3rem)] leading-[1.02] sm:leading-[0.98] tracking-[-0.02em] text-[#F7F3EA] text-balance cursor-default">
               Master specialists.
             </h2>
           </div>
-          <p className="rv-right text-[15px] text-[#F7F3EA]/68 max-w-md leading-relaxed">
+          <p className="rv-right text-[14.5px] sm:text-[15px] text-[#F7F3EA]/68 max-w-md leading-relaxed">
             Real-time calendars update instantly as appointments are booked or cancelled.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
           {STAFF_MEMBERS.map((member, idx) => {
             const worksToday = member.workingDays.includes(todayDay);
             const allSlotsToday = worksToday
@@ -57,7 +57,7 @@ export function SpecialistsSection({
               <div
                 key={member.id}
                 style={{ transitionDelay: `${Math.min(idx * 75, 320)}ms` }}
-                className="rv-card luxury-card glass-panel glass-panel-hover rounded-[16px] p-7 flex flex-col justify-between gap-6 group"
+                className="rv-card luxury-card glass-panel glass-panel-hover rounded-[16px] p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6 group"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-5">
@@ -114,7 +114,7 @@ export function SpecialistsSection({
                   <button
                     type="button"
                     onClick={() => onBookWithStaff(member)}
-                    className="w-full rounded-full py-2.5 border border-[#D8BC82]/48 text-[#F7F3EA] text-[13px] font-semibold hover:bg-[#D8BC82] hover:text-[#0C1512] hover:border-[#D8BC82] transition-colors cursor-pointer"
+                    className="w-full min-h-[46px] rounded-full py-2.5 border border-[#D8BC82]/48 text-[#F7F3EA] text-[13px] font-semibold hover:bg-[#D8BC82] hover:text-[#0C1512] hover:border-[#D8BC82] transition-colors cursor-pointer"
                   >
                     Book with {member.name.split(' ')[0]}
                   </button>
