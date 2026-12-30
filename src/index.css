@@ -288,6 +288,18 @@
   );
 }
 
+@media (max-width: 767px) {
+  .gold-rule-hero {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(216, 188, 130, 0.88) 50%,
+      transparent 100%
+    );
+    transform-origin: center;
+  }
+}
+
 /* Smooth collapsible dropdown grid animation */
 .dropdown-grid {
   display: grid;
