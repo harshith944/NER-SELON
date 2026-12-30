@@ -1,0 +1,544 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-brand: "Cinzel", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-stage: #0C1311;
+  --color-surface: #101916;
+  --color-card: #15201C;
+  --color-obsidian: #090E0C;
+  --color-gold: #D8BC82;
+  --color-gold-deep: #B99658;
+  --color-gold-light: #EFE0BE;
+  --color-ivory: #F7F3EA;
+  --color-emerald-ink: #0C1512;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-stage);
+    color: var(--color-ivory);
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-stage);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-brand {
+    font-family: var(--font-brand);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #D8BC82;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Top Champagne Scroll Progress Hairline ---------- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #B99658 0%, #EFE0BE 52%, #D8BC82 100%);
+  box-shadow: 0 0 12px rgba(216, 188, 130, 0.72);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- Emerald Noir Frosted Glass & Champagne Borders ---------- */
+.glass-panel {
+  background: linear-gradient(160deg, rgba(26, 40, 35, 0.74), rgba(11, 18, 16, 0.9));
+  border: 1px solid rgba(216, 188, 130, 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  backdrop-filter: blur(14px) saturate(1.14);
+  box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Interactive 3D tilt + pointer/touch champagne spotlight card */
+.luxury-card {
+  position: relative;
+  transform-style: preserve-3d;
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+.luxury-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(239, 224, 190, 0.16) 0%,
+    rgba(216, 188, 130, 0.06) 36%,
+    transparent 68%
+  );
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.luxury-card:hover::after,
+.luxury-card:active::after,
+.luxury-card.is-tilting::after {
+  opacity: 1;
+}
+
+.glass-panel-hover {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-panel-hover:hover,
+.glass-panel-hover:active {
+  border-color: rgba(216, 188, 130, 0.78);
+  box-shadow:
+    0 34px 70px -20px rgba(216, 188, 130, 0.24),
+    0 14px 32px rgba(0, 0, 0, 0.68);
+}
+
+/* While actively tilting under cursor or finger, keep transform responsive */
+.luxury-card.in.is-tilting {
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -6px, 8px);
+  transition:
+    transform 0.14s ease-out,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.luxury-card.in:active {
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -2px, 0) scale(0.988);
+}
+
+/* ---------- Rich Interactive Text Hover & Touch Feedback ---------- */
+.text-rich {
+  position: relative;
+  display: inline-block;
+  transition:
+    color 0.3s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.3s ease;
+}
+
+.text-rich::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #EFE0BE, #D8BC82, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-rich:hover,
+.text-rich:active,
+.group:hover .text-rich-parent,
+.group:active .text-rich-parent {
+  color: #EFE0BE;
+  text-shadow: 0 0 22px rgba(216, 188, 130, 0.4);
+}
+
+.text-rich:hover::after,
+.text-rich:active::after {
+  transform: scaleX(1);
+}
+
+.text-luminous {
+  transition:
+    color 0.32s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.35s ease;
+}
+
+.text-luminous:hover,
+.text-luminous:active,
+.group:hover .text-luminous,
+.group:active .text-luminous {
+  color: #EFE0BE;
+  text-shadow: 0 0 24px rgba(216, 188, 130, 0.38);
+}
+
+/* ---------- Primary Champagne-Gold Pill Button with Passing Light Sweep ---------- */
+.pill-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F0E1C0 0%, #D8BC82 52%, #BD9B5C 100%);
+  color: #0C1512;
+  border: 1px solid rgba(240, 225, 192, 0.55);
+  box-shadow: 0 12px 30px -10px rgba(216, 188, 130, 0.45);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.pill-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.pill-gold:hover,
+.pill-gold:active {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -10px rgba(216, 188, 130, 0.68);
+}
+
+.pill-gold:hover::after,
+.pill-gold:active::after {
+  left: 145%;
+}
+
+.pill-gold:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Delicate Champagne Hairline Divider */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(216, 188, 130, 0.85) 0%,
+    rgba(216, 188, 130, 0.3) 60%,
+    transparent 100%
+  );
+}
+
+/* Smooth collapsible dropdown grid animation */
+.dropdown-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s ease;
+}
+
+.dropdown-grid.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.dropdown-grid > div {
+  overflow: hidden;
+}
+
+/* ---------- Luxury NER Wordmark Kinetic Reveal & Metallic Shimmer ---------- */
+@keyframes nerReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.96);
+    letter-spacing: 0.36em;
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    letter-spacing: 0.14em;
+    filter: blur(0);
+  }
+}
+
+@keyframes goldSheen {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+@keyframes subBrandReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    letter-spacing: 0.58em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.42em;
+  }
+}
+
+@keyframes ruleExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scrollLinePulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  80% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.ner-kinetic {
+  background: linear-gradient(
+    110deg,
+    #F7F3EA 0%,
+    #F7F3EA 36%,
+    #EFE0BE 46%,
+    #D8BC82 52%,
+    #F7F3EA 62%,
+    #F7F3EA 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.72));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  animation:
+    nerReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
+    goldSheen 6.5s ease-in-out 1.2s infinite;
+}
+
+.ner-lockup:hover .ner-kinetic,
+.ner-lockup:active .ner-kinetic {
+  transform: translate3d(0, -3px, 0) scale(1.02);
+  filter: drop-shadow(0 16px 42px rgba(216, 188, 130, 0.34));
+}
+
+.ner-subbrand {
+  transition: letter-spacing 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+  animation: subBrandReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.ner-lockup:hover .ner-subbrand,
+.ner-lockup:active .ner-subbrand {
+  color: #EFE0BE;
+}
+
+.hero-rule-anim {
+  transform-origin: left center;
+  animation: ruleExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.scroll-cue-line {
+  animation: scrollLinePulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* ---------- Air-Launch Entrance Animations (Every Text & Card) ---------- */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-rise {
+  animation: heroRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-rise-d1 { animation-delay: 0.34s; }
+.hero-rise-d2 { animation-delay: 0.5s; }
+.hero-rise-d3 { animation-delay: 0.66s; }
+
+/* Standard reveal */
+.rv {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.rv.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Air-launch text arrival */
+.rv-air {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) scale(0.94);
+  filter: blur(7px);
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.rv-air.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Air-launch 3D card arrival */
+.rv-card {
+  opacity: 0;
+  transform: perspective(1200px) translate3d(0, 62px, -36px) rotateX(8deg) scale(0.92);
+  filter: blur(5px);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+.rv-card.in {
+  opacity: 1;
+  transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  filter: blur(0);
+}
+
+/* Subtle horizontal glide for paired headers/descriptions */
+.rv-left {
+  opacity: 0;
+  transform: translate3d(-38px, 16px, 0) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.rv-right {
+  opacity: 0;
+  transform: translate3d(38px, 16px, 0) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.rv-left.in,
+.rv-right.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv,
+  .rv-air,
+  .rv-card,
+  .rv-left,
+  .rv-right,
+  .hero-rise,
+  .ner-kinetic,
+  .ner-subbrand,
+  .hero-rule-anim,
+  .scroll-cue-line {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .ner-kinetic {
+    color: #F7F3EA !important;
+    background: none !important;
+  }
+  .luxury-card::after,
+  .pill-gold::after,
+  .scroll-progress-bar {
+    display: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

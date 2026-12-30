@@ -1,0 +1,246 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'radharapusairam@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 5 && email.size() <= 160 && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // Entity validation blueprints (called on both create and update; no existing()/diff() inside)
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && isValidEmail(data.email)
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 32))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll([
+          'appointmentId', 'bookingCode', 'ownerId', 'clientName', 'clientEmail', 'clientPhone',
+          'staffId', 'staffName', 'staffRole', 'date', 'startTime', 'durationMinutes',
+          'serviceIds', 'serviceSummary', 'primarySlotId', 'lockedSlotIds',
+          'subtotal', 'tax', 'totalAmount', 'amountPaid', 'balanceDue',
+          'paymentOption', 'paymentMethod', 'paymentStatus', 'paymentRef',
+          'status', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'appointmentId', 'bookingCode', 'ownerId', 'clientName', 'clientEmail', 'clientPhone',
+          'staffId', 'staffName', 'staffRole', 'date', 'startTime', 'durationMinutes',
+          'serviceIds', 'serviceSummary', 'primarySlotId', 'lockedSlotIds',
+          'subtotal', 'tax', 'totalAmount', 'amountPaid', 'balanceDue',
+          'paymentOption', 'paymentMethod', 'paymentStatus', 'paymentRef',
+          'status', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.appointmentId)
+        && data.bookingCode is string && data.bookingCode.size() == 10 && data.bookingCode.matches('^NER-[A-Z0-9]{6}$')
+        && isValidId(data.ownerId)
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 100
+        && isValidEmail(data.clientEmail)
+        && data.clientPhone is string && data.clientPhone.size() >= 7 && data.clientPhone.size() <= 32
+        && isValidId(data.staffId) && data.staffId.size() <= 64
+        && data.staffName is string && data.staffName.size() >= 2 && data.staffName.size() <= 80
+        && data.staffRole is string && data.staffRole.size() >= 2 && data.staffRole.size() <= 80
+        && data.date is string && data.date.size() == 10 && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.startTime is string && data.startTime.size() == 5 && data.startTime.matches('^\\d{2}:\\d{2}$')
+        && data.durationMinutes is number && data.durationMinutes >= 15 && data.durationMinutes <= 480
+        && data.serviceIds is list && data.serviceIds.size() >= 1 && data.serviceIds.size() <= 10 && data.serviceIds[0] is string
+        && data.serviceSummary is string && data.serviceSummary.size() >= 2 && data.serviceSummary.size() <= 300
+        && isValidId(data.primarySlotId)
+        && data.lockedSlotIds is list && data.lockedSlotIds.size() >= 1 && data.lockedSlotIds.size() <= 16 && data.lockedSlotIds[0] is string
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000
+        && data.tax is number && data.tax >= 0 && data.tax <= 10000
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 60000
+        && data.amountPaid is number && data.amountPaid >= 0 && data.amountPaid <= data.totalAmount
+        && data.balanceDue is number && data.balanceDue >= 0 && data.balanceDue <= data.totalAmount
+        && data.paymentOption in ['full', 'deposit', 'salon']
+        && data.paymentMethod in ['card', 'upi', 'wallet', 'salon']
+        && data.paymentStatus in ['paid', 'deposit_paid', 'pay_at_salon', 'refund_pending']
+        && data.paymentRef is string && data.paymentRef.size() <= 40
+        && data.status in ['confirmed', 'completed', 'cancelled']
+        && data.notes is string && data.notes.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSlotLock(data) {
+      return data.keys().hasAll(['slotId', 'staffId', 'date', 'time', 'appointmentId', 'ownerId', 'status', 'createdAt'])
+        && data.keys().hasOnly(['slotId', 'staffId', 'date', 'time', 'appointmentId', 'ownerId', 'status', 'createdAt'])
+        && isValidId(data.slotId)
+        && isValidId(data.staffId) && data.staffId.size() <= 64
+        && data.date is string && data.date.size() == 10 && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.time is string && data.time.size() == 5 && data.time.matches('^\\d{2}:\\d{2}$')
+        && isValidId(data.appointmentId)
+        && isValidId(data.ownerId)
+        && data.status == 'booked'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['reviewId', 'ownerId', 'authorName', 'serviceCategory', 'rating', 'comment', 'createdAt'])
+        && data.keys().hasOnly(['reviewId', 'ownerId', 'authorName', 'serviceCategory', 'rating', 'comment', 'createdAt'])
+        && isValidId(data.reviewId)
+        && isValidId(data.ownerId)
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 60
+        && data.serviceCategory in [
+          'Haircuts & Styling',
+          'Coloring',
+          'Hair Treatments',
+          'Bridal Makeup',
+          'Facial Treatments',
+          'Nail Studio',
+          'Fine-Line Tattoos'
+        ]
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 10 && data.comment.size() <= 360
+        && data.createdAt is timestamp;
+    }
+
+    // 1. Private User Profiles (PII isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && (
+          (request.auth.uid == userId
+            && incoming().uid == existing().uid
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'updatedAt']))
+          || (isAdmin() && incoming().updatedAt == request.time)
+        );
+      allow delete: if false;
+    }
+
+    // 2. Client Appointments (PII isolated + atomic slot lock creation)
+    match /appointments/{appointmentId} {
+      allow get: if isValidId(appointmentId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(appointmentId)
+        && isValidAppointment(incoming())
+        && incoming().appointmentId == appointmentId
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'confirmed'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().paymentOption == 'full' && incoming().paymentStatus == 'paid' && incoming().balanceDue == 0 && incoming().amountPaid == incoming().totalAmount) ||
+          (incoming().paymentOption == 'deposit' && incoming().paymentStatus == 'deposit_paid' && incoming().amountPaid > 0 && incoming().amountPaid < incoming().totalAmount && incoming().balanceDue > 0) ||
+          (incoming().paymentOption == 'salon' && incoming().paymentStatus == 'pay_at_salon' && incoming().amountPaid == 0 && incoming().balanceDue == incoming().totalAmount)
+        )
+        && existsAfter(/databases/$(database)/documents/slotLocks/$(incoming().primarySlotId));
+      allow update: if isVerifiedUser()
+        && isValidId(appointmentId)
+        && isValidAppointment(incoming())
+        && incoming().appointmentId == existing().appointmentId
+        && incoming().ownerId == existing().ownerId
+        && incoming().bookingCode == existing().bookingCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Client cancels an active confirmed appointment
+          (existing().ownerId == request.auth.uid
+            && existing().status == 'confirmed'
+            && incoming().status == 'cancelled'
+            && (
+              (existing().paymentStatus in ['paid', 'deposit_paid'] && incoming().paymentStatus == 'refund_pending'
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'updatedAt'])) ||
+              (existing().paymentStatus == 'pay_at_salon' && incoming().paymentStatus == 'pay_at_salon'
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+            ))
+          // Action: Admin updates appointment status or payment confirmation
+          || (isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'notes', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // 3. Public Staff Availability Locks (non-PII; prevents double-booking)
+    match /slotLocks/{slotId} {
+      allow get: if isValidId(slotId);
+      allow list: if resource.data.date is string && resource.data.date.size() == 10;
+      allow create: if isVerifiedUser()
+        && isValidId(slotId)
+        && isValidSlotLock(incoming())
+        && incoming().slotId == slotId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/slotLocks/$(slotId))
+        && existsAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId))
+        && getAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId)).data.ownerId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId)).data.staffId == incoming().staffId
+        && getAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId)).data.date == incoming().date;
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(slotId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // 4. Verified Client Reviews (public read, owner create/delete)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if resource.data.rating is number && resource.data.rating >= 1 && resource.data.rating <= 5;
+      allow create: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().reviewId == reviewId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(reviewId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // 5. Admins Registry (locked to server/console management only)
+    match /admins/{adminId} {
+      allow read, write: if false;
+    }
+  }
+}

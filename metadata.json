@@ -1,0 +1,6 @@
+{
+  "name": "NER UNISEX SELON",
+  "description": "Luxury unisex salon booking platform offering haircuts, coloring, styling, hair treatments, fine-line tattoos, nail studio, bridal makeup, and facial treatments with live staff availability and online payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
